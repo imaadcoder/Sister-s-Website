@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f3ec" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Imaad's Private Dashboard — Zarka &amp; Imaad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="supabase-config.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="admin-header">
+    <a class="brand-mark" href="index.html">Z <span>&</span> I</a>
+    <span>IMAAD'S PRIVATE DASHBOARD</span>
+    <a href="index.html#your-side">Back to the story ↗</a>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-heading">
+      <p class="eyebrow">PRIVATE / FOR IMAAD ONLY</p>
+      <h1>Your private<br /><em>story desk.</em></h1>
+      <p>Sign in with Imaad's admin account to manage the private timeline, story notes, music, and Zarka's submitted answers.</p>
+    </div>
+
+    <p class="admin-status" id="adminStatus" role="status" aria-live="polite">Checking secure connection…</p>
+
+    <form class="admin-card admin-login" id="adminLogin" hidden>
+      <label>Email address<input name="email" type="email" autocomplete="username" required /></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+      <button class="button button-dark" id="adminLoginButton" type="submit">Sign in securely <span aria-hidden="true">↗</span></button>
+      <p>There is no public sign-up. Admin access is assigned privately in Supabase.</p>
+    </form>
+
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+      <div class="admin-dashboard-head">
+        <div><p class="eyebrow">IMAAD / OWNER ACCESS</p><h2>Friendship story desk</h2></div>
+        <div class="admin-actions">
+          <button class="button button-quiet" id="refreshCurrentPanel" type="button">Refresh</button>
+          <button class="button button-dark" id="adminLogout" type="button">Sign out</button>
+        </div>
+      </div>
+      <nav class="admin-tabs" aria-label="Private dashboard sections">
+        <button class="admin-tab" type="button" data-admin-tab="answers" aria-selected="true">Zarka's answers</button>
+        <button class="admin-tab" type="button" data-admin-tab="story">Imaad's story notes</button>
+        <button class="admin-tab" type="button" data-admin-tab="timeline">Private timeline</button>
+        <button class="admin-tab" type="button" data-admin-tab="music">Music library</button>
+      </div>
+
+      <section class="admin-panel" id="answersPanel">
+        <div class="admin-card" id="responseListPanel">
+          <p class="admin-count" id="responseCount"></p>
+          <div class="response-list" id="responseList"></div>
+        </div>
+        <section class="admin-card answer-detail" id="answerDetail" aria-labelledby="detailTitle" hidden>
+          <button class="text-link detail-back" id="backToResponses" type="button"><span aria-hidden="true">↖</span> All submissions</button>
+          <p class="eyebrow" id="detailSubmittedAt"></p>
+          <h2 id="detailTitle">Complete response</h2>
+          <dl id="detailAnswers"></dl>
+        </section>
+      </section>
+
+      <section class="admin-panel admin-card" id="storyPanel" hidden>
+        <div class="admin-panel-heading">
+          <h3>Imaad's chapter-one notes</h3>
+          <p>Only this admin account can edit these letters. Zarka can read the published notes on the website.</p>
+        </div>
+        <form id="storyMessagesForm">
+          <div class="story-edit-list" id="storyEditList"></div>
+          <button class="button button-dark" id="saveStoryMessages" type="submit">Save Story Notes</button>
+        </form>
+        <p class="admin-panel-status" id="storyAdminStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-panel" id="timelinePanel" hidden>
+        <div class="admin-card timeline-add-form">
+          <div class="admin-panel-heading">
+            <h3>Private timeline</h3>
+            <p>These entries are returned only to an authenticated Imaad admin. They are never included in the public site.</p>
+          </div>
+          <form id="timelineAddForm">
+            <label class="admin-field">Date or time (optional)<input name="event_date" type="text" maxlength="120" placeholder="Add a date or leave blank" /></label>
+            <label class="admin-field">Entry title<input name="title" type="text" maxlength="180" required placeholder="A short heading" /></label>
+            <label class="admin-field">Private notes<textarea name="notes" rows="3" maxlength="4000" required placeholder="Write the details you want to keep in your private timeline"></textarea></label>
+            <button class="button button-dark" type="submit">Add Timeline Entry</button>
+          </form>
+          <p class="admin-panel-status" id="timelineAdminStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="timeline-edit-list" id="timelineEntries"></div>
+      </section>
+
+      <section class="admin-panel" id="musicPanel" hidden>
+        <div class="admin-card">
+          <div class="admin-panel-heading">
+            <h3>Imaad's music library</h3>
+            <p>Upload music you have permission to use. Audio files are public for listening; only this admin account can manage them. To replace a track, upload its new version, remove the old track, then reorder if needed. Maximum file size: 25 MB.</p>
+          </div>
+          <form class="music-upload-form" id="musicUploadForm">
+            <label class="admin-field">Audio file (MP3, WAV, OGG, M4A, AAC, FLAC, or WebM)<input name="audio_file" id="musicFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,.webm,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm" required /></label>
+            <audio class="music-preview" id="musicPreview" controls preload="metadata" hidden></audio>
+            <label class="admin-field">Song title<input name="title" type="text" maxlength="180" required /></label>
+            <label class="admin-field">Artist name<input name="artist" type="text" maxlength="180" required /></label>
+            <button class="button button-dark" id="uploadMusic" type="submit">Upload and Publish Song</button>
+          </form>
+          <p class="admin-panel-status" id="musicAdminStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="admin-music-list" id="adminMusicList"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer admin-footer"><span>PRIVATE ANSWERS / PROTECTED BY SUPABASE RLS</span><span>NO PUBLIC RESPONSE VIEW</span></footer>
+</body>
+</html>
