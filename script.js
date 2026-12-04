@@ -210,11 +210,13 @@ function saveMusicPreference(value) {
 
 function getSavedVolume() {
   try {
-    const savedVolume = Number(window.localStorage.getItem(MUSIC_VOLUME_KEY));
-    return Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1 ? savedVolume : 0.7;
+    const storedVolume = window.localStorage.getItem(MUSIC_VOLUME_KEY);
+    if (storedVolume === null) return 1;
+    const savedVolume = Number(storedVolume);
+    return Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1 ? savedVolume : 1;
   } catch (error) {
     console.warn('Music volume preference is unavailable:', error);
-    return 0.7;
+    return 1;
   }
 }
 
